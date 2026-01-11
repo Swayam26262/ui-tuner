@@ -36,3 +36,25 @@ export async function GET(
     },
   });
 }
+
+export async function DELETE(
+  _request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  let user;
+  try {
+    user = await requireAuthenticatedUser();
+  } catch {
+    return jsonError("Unauthorized", 401);
+  }
+
+  const { id } = await params;
+
+  await connectToDb();
+  const audit = await Audit.findById(id);
+  if (!audit) return jsonError("Not found", 404);
+  if (audit.userId.toString() !== user.id) return jsonError("Not found", 404);
+
+  await audit.deleteOne();
+  return Response.json({ ok: true });
+}

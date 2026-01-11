@@ -82,12 +82,12 @@ export default function NewAuditPage() {
     >
       <form onSubmit={onSubmit} className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="space-y-4">
-          <div className="rounded-xl border border-zinc-900 bg-zinc-950 p-5">
-            <div className="text-sm font-medium text-zinc-100">Screenshot</div>
-            <div className="mt-1 text-sm text-zinc-500">PNG/JPEG/WebP up to 5MB.</div>
+          <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] p-6 shadow-xl">
+            <div className="text-sm font-medium text-slate-100">Screenshot</div>
+            <div className="mt-1 text-sm text-slate-400">PNG/JPEG/WebP up to 5MB.</div>
 
             <label
-              className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-zinc-800 bg-zinc-950 px-6 py-10 text-center outline-none transition-colors hover:border-zinc-700 hover:bg-zinc-900/20 focus-within:ring-2 focus-within:ring-indigo-500/50"
+              className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-dark)] bg-slate-900/40 px-6 py-10 text-center outline-none transition-colors hover:bg-slate-900/60 focus-within:ring-2 focus-within:ring-[var(--primary)]/40"
             >
               <input
                 type="file"
@@ -100,16 +100,16 @@ export default function NewAuditPage() {
                 className="sr-only"
                 required
               />
-              <div className="text-sm font-medium text-zinc-200">
+              <div className="text-sm font-medium text-slate-200">
                 Drag and drop or click to upload
               </div>
-              <div className="mt-1 text-xs text-zinc-500">Tip: use a full-page screenshot for best results.</div>
+              <div className="mt-1 text-xs text-slate-500">Tip: use a full-page screenshot for best results.</div>
             </label>
           </div>
 
-          <div className="rounded-xl border border-zinc-900 bg-zinc-950 p-5">
-            <div className="text-sm font-medium text-zinc-100">Style</div>
-            <div className="mt-3 inline-flex w-full rounded-lg border border-zinc-800 bg-zinc-950 p-1">
+          <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] p-6 shadow-xl">
+            <div className="text-sm font-medium text-slate-100">Style</div>
+            <div className="mt-3 inline-flex w-full rounded-lg border border-[var(--border-dark)] bg-slate-900/40 p-1">
               {([
                 { v: "modern", label: "Modern" },
                 { v: "minimal", label: "Minimal" },
@@ -121,10 +121,10 @@ export default function NewAuditPage() {
                     key={opt.v}
                     type="button"
                     onClick={() => setStyleChoice(opt.v)}
-                    className={`flex-1 rounded-md px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500/50 ${
+                    className={`flex-1 rounded-md px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 ${
                       active
-                        ? "bg-zinc-900 text-zinc-50"
-                        : "text-zinc-300 hover:bg-zinc-900/40 hover:text-zinc-50"
+                        ? "bg-[var(--primary)]/15 text-slate-50"
+                        : "text-slate-300 hover:bg-slate-900/60 hover:text-white"
                     }`}
                   >
                     {opt.label}
@@ -132,7 +132,7 @@ export default function NewAuditPage() {
                 );
               })}
             </div>
-            <div className="mt-2 text-xs text-zinc-500">
+            <div className="mt-2 text-xs text-slate-500">
               Regenerate later with a different style without re-uploading.
             </div>
           </div>
@@ -146,16 +146,16 @@ export default function NewAuditPage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex w-full items-center justify-center rounded-md bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-900 outline-none transition-colors hover:bg-white disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-indigo-500/50"
+            className="inline-flex w-full items-center justify-center rounded-xl bg-[var(--primary)] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-[var(--primary)]/20 outline-none transition-all hover:brightness-110 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
           >
             {loading ? "Analyzing…" : "Run audit"}
           </button>
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-zinc-900 bg-zinc-950 p-5">
-            <div className="text-sm font-medium text-zinc-100">Preview</div>
-            <div className="mt-3 overflow-hidden rounded-xl border border-zinc-900 bg-zinc-950">
+          <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] p-6 shadow-xl">
+            <div className="text-sm font-medium text-slate-100">Preview</div>
+            <div className="mt-3 overflow-hidden rounded-xl border border-[var(--border-dark)] bg-slate-900/40">
               {previewUrl ? (
                 <Image
                   src={previewUrl}
@@ -166,7 +166,7 @@ export default function NewAuditPage() {
                   unoptimized
                 />
               ) : (
-                <div className="flex h-64 items-center justify-center text-sm text-zinc-500">
+                <div className="flex h-64 items-center justify-center text-sm text-slate-500">
                   Upload a screenshot to preview it here.
                 </div>
               )}

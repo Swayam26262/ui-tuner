@@ -26,11 +26,11 @@ export default async function AuditExportPage({
 
   if (!audit || audit.userId.toString() !== user.id) {
     return (
-      <AppShell title="Export" subtitle="Audit not found.">
-        <div className="rounded-xl border border-zinc-900 bg-zinc-950 p-6">
-          <div className="text-sm text-zinc-300">This audit doesn’t exist or you don’t have access.</div>
+      <AppShell title="Export" subtitle="Audit not found." userEmail={user.email}>
+        <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] p-6 shadow-xl">
+          <div className="text-sm text-slate-300">This audit doesn’t exist or you don’t have access.</div>
           <div className="mt-4">
-            <Link className="text-sm font-medium text-zinc-100" href="/audits">
+            <Link className="text-sm font-bold text-[var(--primary)] hover:underline" href="/audits">
               Back to audits
             </Link>
           </div>
@@ -46,9 +46,9 @@ export default async function AuditExportPage({
   const tokens = prettyJson(audit.resultJson?.suggestions?.tokens ?? null);
 
   return (
-    <AppShell title="Export" subtitle="Copy output into your codebase.">
+    <AppShell title="Export" subtitle="Copy output into your codebase." userEmail={user.email}>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <Link className="text-sm font-medium text-zinc-200" href={`/audit/${audit._id.toString()}`}>
+        <Link className="text-sm font-bold text-slate-300 hover:text-white" href={`/audit/${audit._id.toString()}`}>
           ← Back to audit
         </Link>
       </div>

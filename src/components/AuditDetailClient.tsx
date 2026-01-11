@@ -110,10 +110,10 @@ export default function AuditDetailClient(props: { audit: Audit }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="text-sm text-zinc-400">Status: {audit.status}</div>
+        <div className="text-sm text-slate-400">Status: {audit.status}</div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <div className="inline-flex w-full rounded-lg border border-zinc-800 bg-zinc-950 p-1 sm:w-auto">
+          <div className="inline-flex w-full rounded-lg border border-[var(--border-dark)] bg-slate-900/40 p-1 sm:w-auto">
             {([
               { v: "modern", label: "Modern" },
               { v: "minimal", label: "Minimal" },
@@ -125,10 +125,10 @@ export default function AuditDetailClient(props: { audit: Audit }) {
                   key={opt.v}
                   type="button"
                   onClick={() => setStyleChoice(opt.v)}
-                  className={`rounded-md px-3 py-1.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-indigo-500/50 ${
+                  className={`rounded-md px-3 py-1.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 ${
                     active
-                      ? "bg-zinc-900 text-zinc-50"
-                      : "text-zinc-300 hover:bg-zinc-900/40 hover:text-zinc-50"
+                      ? "bg-[var(--primary)]/15 text-white"
+                      : "text-slate-300 hover:bg-slate-900/60 hover:text-white"
                   }`}
                 >
                   {opt.label}
@@ -141,14 +141,14 @@ export default function AuditDetailClient(props: { audit: Audit }) {
             type="button"
             onClick={regenerate}
             disabled={loading}
-            className="rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-sm font-medium text-zinc-200 outline-none transition-colors hover:bg-zinc-900 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-indigo-500/50"
+            className="rounded-lg border border-[var(--border-dark)] bg-slate-900/40 px-4 py-2 text-sm font-bold text-slate-200 outline-none transition-colors hover:bg-slate-900/70 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
           >
             {loading ? "Working…" : "Regenerate"}
           </button>
 
           <Link
             href={`/audit/${audit.id}/export`}
-            className="rounded-md bg-zinc-50 px-3 py-1.5 text-sm font-medium text-zinc-900 outline-none transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500/50"
+            className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white shadow-lg shadow-[var(--primary)]/20 transition-all hover:brightness-110"
           >
             Export
           </Link>
@@ -156,13 +156,13 @@ export default function AuditDetailClient(props: { audit: Audit }) {
       </div>
 
       {audit.status === "processing" ? (
-        <div className="rounded-xl border border-zinc-900 bg-zinc-950 px-4 py-6 text-sm text-zinc-400">
+        <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] px-4 py-6 text-sm text-slate-400 shadow-xl">
           Analyzing screenshot… this usually takes a few seconds.
         </div>
       ) : null}
 
       {audit.status === "failed" ? (
-        <div className="rounded-xl border border-rose-900 bg-rose-950/30 px-4 py-4 text-sm text-rose-200">
+        <div className="rounded-2xl border border-rose-900 bg-rose-950/30 px-4 py-4 text-sm text-rose-200 shadow-xl">
           Audit failed. Try regenerating or uploading a different screenshot.
         </div>
       ) : null}

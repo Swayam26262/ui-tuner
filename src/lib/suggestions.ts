@@ -1,6 +1,7 @@
 import type { RawAnalysis } from "@/lib/analysis";
 import { generateCssTokens } from "@/lib/css/generator";
-import { chatJson } from "@/lib/llm/openai";
+import { chatJson as geminiChatJson } from "@/lib/llm/gemini";
+import { chatJson as openAiChatJson } from "@/lib/llm/openai";
 import { buildSuggestionPrompt } from "@/lib/llm/prompts";
 
 export type ResultJson = {
@@ -155,7 +156,7 @@ export async function generateSuggestions(input: {
     styleChoice: input.styleChoice,
   });
 
-  const llmJson = await chatJson(prompt);
+  const llmJson = (await geminiChatJson(prompt)) ?? (await openAiChatJson(prompt));
   if (typeof llmJson === "string") {
     const parsed = tryParseJson(llmJson);
     if (isObject(parsed)) {

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { connectToDb } from "@/lib/db";
 import { requireAuthenticatedUser } from "@/lib/auth";
-import LogoutButton from "@/components/LogoutButton";
 import { Audit } from "@/models/Audit";
+import AppShell from "@/components/AppShell";
 
 export default async function DashboardPage() {
   const user = await requireAuthenticatedUser();
@@ -14,53 +14,61 @@ export default async function DashboardPage() {
     .lean();
 
   return (
-    <div className="min-h-screen bg-zinc-50">
-      <div className="mx-auto max-w-5xl px-4 py-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-semibold text-zinc-900">Dashboard</h1>
-            <p className="text-sm text-zinc-600">Signed in as {user.email}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link
-              href="/audit/new"
-              className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm font-medium text-white"
-            >
-              New audit
-            </Link>
-            <LogoutButton />
-          </div>
+    <AppShell
+      title="Dashboard"
+      subtitle="Quick overview of your recent audits."
+      userEmail={user.email}
+      headerActions={
+        <Link
+          href="/audit/new"
+          className="hidden rounded-lg bg-[var(--primary)] px-5 py-2 text-sm font-bold text-white shadow-lg shadow-[var(--primary)]/20 transition-all hover:brightness-110 sm:inline-flex"
+        >
+          New Audit
+        </Link>
+      }
+    >
+      <div className="space-y-6">
+        <div className="flex items-center justify-between gap-3">
+          <div className="text-sm text-slate-400">Signed in as {user.email}</div>
+          <Link
+            href="/audit/new"
+            className="inline-flex rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white shadow-lg shadow-[var(--primary)]/20 transition-all hover:brightness-110 sm:hidden"
+          >
+            New Audit
+          </Link>
         </div>
 
-        <div className="mt-6 rounded-xl border border-zinc-200 bg-white">
-          <div className="border-b border-zinc-200 px-4 py-3 text-sm font-medium text-zinc-900">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] shadow-xl">
+          <div className="border-b border-[var(--border-dark)] bg-slate-900/30 px-6 py-4 text-xs font-bold uppercase tracking-widest text-slate-500">
             Your audits
           </div>
-          <div className="divide-y divide-zinc-200">
+          <div className="divide-y divide-[var(--border-dark)]">
             {audits.map((a) => (
               <Link
                 key={a._id.toString()}
                 href={`/audit/${a._id.toString()}`}
-                className="flex items-center justify-between px-4 py-3 hover:bg-zinc-50"
+                className="flex items-center justify-between gap-3 px-6 py-4 transition-colors hover:bg-slate-800/30"
               >
-                <div>
-                  <div className="text-sm font-medium text-zinc-900">Audit</div>
-                  <div className="text-xs text-zinc-600">
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-slate-100">Audit</div>
+                  <div className="mt-0.5 truncate text-xs text-slate-500">
                     {new Date(a.createdAt as unknown as string).toLocaleString()} • {a.styleChoice}
                   </div>
                 </div>
-                <div className="text-sm text-zinc-700">{a.status}</div>
+                <div className="shrink-0 rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  {a.status}
+                </div>
               </Link>
             ))}
 
             {audits.length === 0 ? (
-              <div className="px-4 py-8 text-center text-sm text-zinc-600">
+              <div className="px-6 py-10 text-center text-sm text-slate-400">
                 No audits yet. Create your first one.
               </div>
             ) : null}
           </div>
         </div>
       </div>
-    </div>
+    </AppShell>
   );
 }

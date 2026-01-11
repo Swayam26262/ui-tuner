@@ -32,17 +32,21 @@ export default async function ExportsPage() {
     <AppShell
       title="Exports"
       subtitle="Copy Tailwind-native output from your latest audit."
+      userEmail={user.email}
     >
       <div className="space-y-4">
         {latest ? (
-          <div className="rounded-xl border border-zinc-900 bg-zinc-950 px-4 py-3 text-sm text-zinc-400">
+          <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] px-4 py-3 text-sm text-slate-400 shadow-xl">
             Latest completed audit: {new Date(latest.createdAt as unknown as string).toLocaleString()} •{" "}
-            <Link className="text-zinc-200 underline underline-offset-4" href={`/audit/${latest._id.toString()}/export`}>
+            <Link
+              className="text-slate-100 underline underline-offset-4"
+              href={`/audit/${latest._id.toString()}/export`}
+            >
               Open export view
             </Link>
           </div>
         ) : (
-          <div className="rounded-xl border border-zinc-900 bg-zinc-950 px-4 py-6 text-sm text-zinc-400">
+          <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] px-4 py-6 text-sm text-slate-400 shadow-xl">
             No completed audits yet. Run an audit to unlock exports.
           </div>
         )}

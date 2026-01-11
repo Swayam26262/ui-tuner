@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     return jsonError("Unsupported file type", 400);
   }
 
-  const maxBytes = 5 * 1024 * 1024;
+  const maxBytes = 10 * 1024 * 1024;
   if (file.size > maxBytes) {
     return jsonError("File too large", 400);
   }
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
   });
 
   try {
-    const rawAnalysis = await analyzeScreenshot(buffer);
+    const rawAnalysis = await analyzeScreenshot(buffer, file.type);
     const resultJson = await generateSuggestions({ rawAnalysis, styleChoice });
 
     audit.status = "done";

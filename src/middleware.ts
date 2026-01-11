@@ -28,6 +28,7 @@ export const config = {
     "/audit/:path*",
     "/settings/:path*",
     "/api/audits/:path*",
+    "/api/user/:path*",
     "/api/auth/me",
   ],
 };

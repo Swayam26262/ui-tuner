@@ -18,11 +18,11 @@ export default async function AuditPage({
 
   if (!audit || audit.userId.toString() !== user.id) {
     return (
-      <AppShell title="Audit" subtitle="Audit not found.">
-        <div className="rounded-xl border border-zinc-900 bg-zinc-950 p-6">
-          <div className="text-sm text-zinc-300">Audit not found.</div>
+      <AppShell title="Audit" subtitle="Audit not found." userEmail={user.email}>
+        <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--card-dark)] p-6 shadow-xl">
+          <div className="text-sm text-slate-300">Audit not found.</div>
           <div className="mt-4">
-            <Link className="text-sm font-medium text-zinc-100" href="/audits">
+            <Link className="text-sm font-bold text-[var(--primary)] hover:underline" href="/audits">
               Back to audits
             </Link>
           </div>
@@ -35,18 +35,19 @@ export default async function AuditPage({
     <AppShell
       title="Audit"
       subtitle={`Status: ${audit.status}`}
+      userEmail={user.email}
       headerActions={
         <Link
           href={`/audit/${audit._id.toString()}/export`}
-          className="rounded-md bg-zinc-50 px-3 py-1.5 text-sm font-medium text-zinc-900 outline-none transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500/50"
+          className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-bold text-white shadow-lg shadow-[var(--primary)]/20 transition-all hover:brightness-110"
         >
           Export
         </Link>
       }
     >
       <div className="mb-4">
-        <Link className="text-sm font-medium text-zinc-200" href="/audits">
-          ← Audits
+        <Link className="text-sm font-bold text-slate-300 hover:text-white" href="/audits">
+          <span className="mr-1">←</span> Audits
         </Link>
       </div>
       <AuditDetailClient

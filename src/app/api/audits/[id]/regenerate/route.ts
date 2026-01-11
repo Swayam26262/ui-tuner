@@ -34,7 +34,7 @@ export async function POST(
       return jsonError("Missing cached image", 400);
     }
     const buf = Buffer.from(audit.imageDataBase64, "base64");
-    rawAnalysis = await analyzeScreenshot(buf);
+    rawAnalysis = await analyzeScreenshot(buf, audit.imageMimeType);
     audit.rawAnalysis = rawAnalysis;
   }
 

@@ -6,6 +6,7 @@
   --primary: #0053ff;
   --background-dark: #0a0a0c;
   --card-dark: #161b22;
+  --border-dark: #2d333b;
 }
 
 @theme inline {
@@ -14,6 +15,7 @@
   --color-primary: var(--primary);
   --color-background-dark: var(--background-dark);
   --color-card-dark: var(--card-dark);
+  --color-border-dark: var(--border-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
